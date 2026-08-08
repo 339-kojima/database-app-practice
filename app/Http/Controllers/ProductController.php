@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class ProductController extends Controller
+{
+    public function index()
+    {
+        $products = DB::table('products')->get();
+        //DB::table('products')でproductsテーブルにアクセスし、get()で全データを取得//
+
+        return view('products.index', ['products' => $products]);
+        // 取得したデータをビューに渡す//
+    }
+}
